@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JABS WEB | Descargar texto con tipografía</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f4f8ff;
+      color: #0f2338;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0057c2, #003b82);
+      color: white;
+      padding: 28px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-size: 38px;
+    }
+
+    .logo p {
+      opacity: 0.92;
+      margin-top: 5px;
+    }
+
+    .login-box {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .login-box input {
+      padding: 11px;
+      border: none;
+      border-radius: 7px;
+    }
+
+    .login-box button {
+      background: white;
+      color: #0057c2;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    nav {
+      background: white;
+      padding: 14px 8%;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: #0057c2;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      padding: 48px 8%;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 18px;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+    }
+
+    .hero h2 {
+      font-size: 35px;
+      color: #0057c2;
+      margin-bottom: 14px;
+    }
+
+    .hero p, .card p {
+      line-height: 1.65;
+    }
+
+    section {
+      padding: 36px 8%;
+    }
+
+    .section-title {
+      color: #0057c2;
+      border-left: 6px solid #0057c2;
+      padding-left: 12px;
+      margin-bottom: 22px;
+      font-size: 28px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #bdd5f5;
+      border-radius: 8px;
+      font-size: 15px;
+      background: white;
+    }
+
+    .btn-primary {
+      background: #0057c2;
+      color: white;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 16px;
+    }
+
+    .alert {
+      background: #e9f2ff;
+      border-left: 5px solid #0057c2;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stat {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    .stat h3 {
+      color: #0057c2;
+      font-size: 30px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .font-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .font-item {
+      background: white;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+      border-top: 6px solid #0057c2;
+    }
+
+    .font-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .font-info h3 {
+      font-size: 25px;
+      color: #0f2338;
+    }
+
+    .font-info small {
+      color: #5d6d7e;
+    }
+
+    .tag {
+      background: #e9f2ff;
+      color: #0057c2;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      height: fit-content;
+    }
+
+    .font-sample {
+      font-size: 40px;
+      margin: 16px 0;
+      border-bottom: 1px solid #d9e7fa;
+      padding-bottom: 15px;
+      color: #111;
+      word-break: break-word;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .buttons button,
+    .buttons a {
+      border: none;
+      padding: 10px 15px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .download {
+      background: #0057c2;
+      color: white;
+    }
+
+    .image-download {
+      background: #00a6ff;
+      color: white;
+    }
+
+    .like {
+      background: #e9f2ff;
+      color: #0057c2;
+    }
+
+    .view {
+      background: #0f2338;
+      color: white;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .upload-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.09);
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 14px;
+      border-bottom: 1px solid #d9e7fa;
+      text-align: left;
+    }
+
+    .admin-table th {
+      background: #0057c2;
+      color: white;
+    }
+
+    footer {
+      background: #003b82;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 850px) {
+      .hero,
+      .controls,
+      .stats,
+      .two-cols {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        text-align: center;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <h1>JABS WEB</h1>
+      <p>Crea • Comparte • Descarga • Inspira</p>
+    </div>
+
+    <div class="login-box">
+      <input type="text" id="userName" placeholder="Nombre de usuario">
+      <button onclick="loginUser()">Entrar</button>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#informacion">Información</a>
+    <a href="#fuentes">Tipografías</a>
+    <a href="#subir">Subir fuente</a>
+    <a href="#panel">Panel</a>
+  </nav>
+
+  <main id="inicio" class="hero">
+    <div class="card">
+      <h2>Descarga tu texto con la tipografía elegida</h2>
+      <p>
+        Ahora no solo puedes descargar el archivo de una fuente real, también puedes escribir un texto
+        y descargarlo como imagen PNG con la tipografía seleccionada.
+      </p>
+
+      <div class="alert">
+        <strong>Así funciona:</strong> escribe tu texto en la vista previa, elige una fuente del catálogo
+        y presiona <strong>Descargar texto como imagen</strong>. Eso bajará una imagen PNG con tu texto.
+      </div>
+
+      <a class="btn-primary" href="#fuentes">Ver catálogo</a>
+    </div>
+
+    <div class="card">
+      <h2>Texto a convertir</h2>
+      <input type="text" id="previewInput" placeholder="Escribe tu texto aquí..." oninput="updateAllSamples()" value="Silvio Rojas">
+      <br><br>
+      <select id="previewFontSize" onchange="updateAllSamples()">
+        <option value="32">Tamaño 32px</option>
+        <option value="40" selected>Tamaño 40px</option>
+        <option value="50">Tamaño 50px</option>
+        <option value="65">Tamaño 65px</option>
+      </select>
+      <p style="margin-top:15px;">Este texto se aplicará a todas las fuentes.</p>
+    </div>
+  </main>
+
+  <section>
+    <div class="stats">
+      <div class="stat">
+        <h3 id="totalFonts">0</h3>
+        <p>Tipografías</p>
+      </div>
+      <div class="stat">
+        <h3 id="totalDesigners">0</h3>
+        <p>Diseñadores</p>
+      </div>
+      <div class="stat">
+        <h3 id="totalLikes">0</h3>
+        <p>Likes</p>
+      </div>
+      <div class="stat">
+        <h3 id="totalDownloads">0</h3>
+        <p>Descargas</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="informacion">
+    <h2 class="section-title">Información de JABS WEB</h2>
+    <div class="card">
+      <p>
+        <strong>JABS WEB</strong> es una plataforma tipográfica diseñada para impulsar la creatividad de jóvenes
+        diseñadores y personas creativas apasionadas por las letras y el diseño. A través de nuestra web,
+        los usuarios pueden crear, compartir y dar a conocer sus tipografías, expresando su talento e ideas
+        en un espacio que fomenta la innovación, el aprendizaje y el desarrollo de la creatividad tipográfica.
+      </p>
+    </div>
+  </section>
+
+  <section id="fuentes">
+    <h2 class="section-title">Catálogo de tipografías</h2>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Buscar por nombre o autor..." oninput="filterFonts()">
+      <select id="categoryFilter" onchange="filterFonts()">
+        <option value="Todas">Todas las categorías</option>
+        <option value="Manuscrita">Manuscrita</option>
+        <option value="Elegante">Elegante</option>
+        <option value="Creativa">Creativa</option>
+        <option value="Moderna">Moderna</option>
+        <option value="Decorativa">Decorativa</option>
+      </select>
+      <select id="sortFilter" onchange="filterFonts()">
+        <option value="recientes">Más recientes</option>
+        <option value="likes">Más gustadas</option>
+        <option value="descargas">Más descargadas</option>
+      </select>
+    </div>
+
+    <div id="fontList" class="font-list"></div>
+  </section>
+
+  <section id="subir">
+    <h2 class="section-title">Subir nueva tipografía real</h2>
+
+    <div class="card">
+      <form class="upload-form" onsubmit="uploadFont(event)">
+        <div class="two-cols">
+          <input type="text" id="fontName" placeholder="Nombre de la tipografía" required>
+          <input type="text" id="fontAuthor" placeholder="Nombre del diseñador" required>
+        </div>
+
+        <div class="two-cols">
+          <select id="fontCategory" required>
+            <option value="">Categoría</option>
+            <option value="Manuscrita">Manuscrita</option>
+            <option value="Elegante">Elegante</option>
+            <option value="Creativa">Creativa</option>
+            <option value="Moderna">Moderna</option>
+            <option value="Decorativa">Decorativa</option>
+          </select>
+
+          <input type="text" id="fontLicense" placeholder="Licencia: gratis, personal, comercial..." required>
+        </div>
+
+        <textarea id="fontDescription" rows="4" placeholder="Describe la inspiración, estilo y uso recomendado de la fuente..." required></textarea>
+
+        <label><strong>Archivo de fuente real (.ttf, .otf, .woff, .woff2)</strong></label>
+        <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" required>
+
+        <button class="btn-primary" type="submit">Publicar tipografía</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="panel">
+    <h2 class="section-title">Panel empresarial</h2>
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Fuente</th>
+          <th>Diseñador</th>
+          <th>Categoría</th>
+          <th>Tipo</th>
+          <th>Likes</th>
+          <th>Descargas</th>
+        </tr>
+      </thead>
+      <tbody id="adminBody"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>JABS WEB © 2026 | Plataforma tipográfica para jóvenes diseñadores</p>
+  </footer>
+
+  <script>
+    let currentUser = "Invitado";
+
+    let fonts = [
+      {
+        name: "Blue Creative",
+        author: "JABS Studio",
+        category: "Creativa",
+        license: "Texto descargable como imagen",
+        description: "Fuente creativa para probar textos y descargar el resultado como imagen.",
+        style: "Comic Sans MS",
+        fileUrl: "",
+        fileName: "",
+        isRealFile: false,
+        likes: 18,
+        downloads: 43
+      },
+      {
+        name: "Corporate Sans",
+        author: "Luis Design",
+        category: "Moderna",
+        license: "Texto descargable como imagen",
+        description: "Fuente limpia y profesional para empresas, marcas y presentaciones.",
+        style: "Verdana",
+        fileUrl: "",
+        fileName: "",
+        isRealFile: false,
+        likes: 31,
+        downloads: 91
+      },
+      {
+        name: "Elegant Letter",
+        author: "María Fonts",
+        category: "Elegante",
+        license: "Texto descargable como imagen",
+        description: "Diseño elegante para invitaciones, logos, tarjetas y títulos formales.",
+        style: "Georgia",
+        fileUrl: "",
+        fileName: "",
+        isRealFile: false,
+        likes: 14,
+        downloads: 35
+      },
+      {
+        name: "Impact Title",
+        author: "JABS Studio",
+        category: "Decorativa",
+        license: "Texto descargable como imagen",
+        description: "Fuente fuerte para títulos grandes, anuncios y encabezados.",
+        style: "Impact",
+        fileUrl: "",
+        fileName: "",
+        isRealFile: false,
+        likes: 22,
+        downloads: 55
+      }
+    ];
+
+    function loginUser() {
+      const name = document.getElementById("userName").value.trim();
+
+      if (name === "") {
+        alert("Escribe tu nombre de usuario.");
+        return;
+      }
+
+      currentUser = name;
+      alert("Bienvenida/o a JABS WEB, " + currentUser);
+      document.getElementById("userName").value = "";
+    }
+
+    async function uploadFont(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("fontName").value.trim();
+      const author = document.getElementById("fontAuthor").value.trim();
+      const category = document.getElementById("fontCategory").value;
+      const license = document.getElementById("fontLicense").value.trim();
+      const description = document.getElementById("fontDescription").value.trim();
+      const file = document.getElementById("fontFile").files[0];
+
+      if (!file) {
+        alert("Selecciona un archivo de fuente.");
+        return;
+      }
+
+      const extension = file.name.split(".").pop().toLowerCase();
+      const allowed = ["ttf", "otf", "woff", "woff2"];
+
+      if (!allowed.includes(extension)) {
+        alert("Solo se permiten archivos .ttf, .otf, .woff o .woff2");
+        return;
+      }
+
+      const fileUrl = URL.createObjectURL(file);
+      const safeFontName = "JABS_" + Date.now();
+
+      const fontFace = new FontFace(safeFontName, `url(${fileUrl})`);
+      await fontFace.load();
+      document.fonts.add(fontFace);
+
+      const newFont = {
+        name,
+        author,
+        category,
+        license,
+        description,
+        style: safeFontName,
+        fileUrl,
+        fileName: file.name,
+        isRealFile: true,
+        likes: 0,
+        downloads: 0
+      };
+
+      fonts.unshift(newFont);
+
+      document.querySelector(".upload-form").reset();
+      filterFonts();
+
+      alert("Tipografía real publicada correctamente. Ahora puedes descargar el archivo o el texto como imagen.");
+      document.getElementById("fuentes").scrollIntoView({behavior:"smooth"});
+    }
+
+    function renderFonts(list = fonts) {
+      const container = document.getElementById("fontList");
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = "<p>No se encontraron tipografías.</p>";
+        return;
+      }
+
+      const textPreview = document.getElementById("previewInput").value || "JABS WEB Aa Bb Cc 123";
+      const size = document.getElementById("previewFontSize").value || "40";
+
+      list.forEach((font) => {
+        const realIndex = fonts.indexOf(font);
+        const card = document.createElement("div");
+        card.className = "font-item";
+
+        let fontDownloadButton = "";
+
+        if (font.isRealFile) {
+          fontDownloadButton = `
+            <a class="download" href="${font.fileUrl}" download="${font.fileName}" onclick="downloadFont(${realIndex})">
+              Descargar archivo fuente
+            </a>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="font-top">
+            <div class="font-info">
+              <h3>${font.name}</h3>
+              <small>Diseñado por: ${font.author}</small>
+            </div>
+            <span class="tag">${font.category}</span>
+          </div>
+
+          <div class="font-sample" style="font-family:'${font.style}'; font-size:${size}px;">
+            ${textPreview}
+          </div>
+
+          <p>${font.description}</p>
+          <p><strong>Licencia:</strong> ${font.license}</p>
+
+          <div class="buttons">
+            <button class="view" onclick="showDetails(${realIndex})">Ver detalles</button>
+            <button class="like" onclick="likeFont(${realIndex})">❤ Like (${font.likes})</button>
+            <button class="image-download" onclick="downloadTextImage(${realIndex})">Descargar texto como imagen</button>
+            ${fontDownloadButton}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateStats();
+      renderAdmin();
+    }
+
+    function filterFonts() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const category = document.getElementById("categoryFilter").value;
+      const sort = document.getElementById("sortFilter").value;
+
+      let filtered = fonts.filter(font => {
+        const matchesSearch =
+          font.name.toLowerCase().includes(search) ||
+          font.author.toLowerCase().includes(search);
+
+        const matchesCategory =
+          category === "Todas" || font.category === category;
+
+        return matchesSearch && matchesCategory;
+      });
+
+      if (sort === "likes") {
+        filtered.sort((a, b) => b.likes - a.likes);
+      } else if (sort === "descargas") {
+        filtered.sort((a, b) => b.downloads - a.downloads);
+      }
+
+      renderFonts(filtered);
+    }
+
+    function likeFont(index) {
+      fonts[index].likes++;
+      filterFonts();
+    }
+
+    function downloadFont(index) {
+      fonts[index].downloads++;
+      setTimeout(filterFonts, 300);
+    }
+
+    function downloadTextImage(index) {
+      const font = fonts[index];
+      const text = document.getElementById("previewInput").value || "JABS WEB";
+      const size = parseInt(document.getElementById("previewFontSize").value || "40");
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      ctx.font = `${size}px "${font.style}"`;
+      const textWidth = ctx.measureText(text).width;
+
+      canvas.width = Math.max(900, textWidth + 140);
+      canvas.height = size + 150;
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "#0057c2";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+
+      ctx.fillStyle = "#0057c2";
+      ctx.font = "bold 22px Arial";
+      ctx.fillText("JABS WEB", 50, 45);
+
+      ctx.fillStyle = "#111111";
+      ctx.font = `${size}px "${font.style}"`;
+      ctx.fillText(text, 50, size + 85);
+
+      ctx.fillStyle = "#5d6d7e";
+      ctx.font = "16px Arial";
+      ctx.fillText("Fuente: " + font.name + " | Diseñador: " + font.author, 50, canvas.height - 30);
+
+      const link = document.createElement("a");
+      link.download = limpiarNombre(text) + "_" + limpiarNombre(font.name) + ".png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+
+      fonts[index].downloads++;
+      filterFonts();
+    }
+
+    function limpiarNombre(texto) {
+      return texto
+        .toLowerCase()
+        .replace(/[^a-z0-9áéíóúñ]+/gi, "_")
+        .replace(/^_+|_+$/g, "")
+        .substring(0, 35) || "texto";
+    }
+
+    function updateAllSamples() {
+      filterFonts();
+    }
+
+    function updateStats() {
+      const designers = new Set(fonts.map(f => f.author));
+      const likes = fonts.reduce((sum, f) => sum + f.likes, 0);
+      const downloads = fonts.reduce((sum, f) => sum + f.downloads, 0);
+
+      document.getElementById("totalFonts").textContent = fonts.length;
+      document.getElementById("totalDesigners").textContent = designers.size;
+      document.getElementById("totalLikes").textContent = likes;
+      document.getElementById("totalDownloads").textContent = downloads;
+    }
+
+    function renderAdmin() {
+      const body = document.getElementById("adminBody");
+      body.innerHTML = "";
+
+      fonts.forEach(font => {
+        body.innerHTML += `
+          <tr>
+            <td>${font.name}</td>
+            <td>${font.author}</td>
+            <td>${font.category}</td>
+            <td>${font.isRealFile ? "Fuente real" : "Texto como imagen"}</td>
+            <td>${font.likes}</td>
+            <td>${font.downloads}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function showDetails(index) {
+      const font = fonts[index];
+      alert(
+        "Fuente: " + font.name +
+        "\nDiseñador: " + font.author +
+        "\nCategoría: " + font.category +
+        "\nLicencia: " + font.license +
+        "\n\n" + font.description
+      );
+    }
+
+    renderFonts();
+  </script>
+
+</body>
+</html>
